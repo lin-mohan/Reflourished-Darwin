@@ -246,7 +246,7 @@ jobs:
     if: >-
       github.event.inputs.from_run == '' &&
       (github.event.inputs.platforms == 'All' || github.event.inputs.platforms == 'Windows')
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 45
     env:
       TL_WIN_TOOLCHAIN: ${{ github.workspace }}/out/win-toolchain
