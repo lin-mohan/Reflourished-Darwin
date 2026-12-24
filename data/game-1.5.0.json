@@ -1,7 +1,7 @@
 {
  "version": "1.5.0",
- "obb_name": "main.675.com.ea.game.pvz2_rfl.obb",
- "cdn_url": "https://reflourished.ducnguyen.org/cdn/1.5.0.main.tar",
+ "obb_name": "https://675.com.ea.game.pvz2_rfl.obb",
+ "cdn_url": "https://ducnguyen.org",
  "libs_sha256": {
   "libPVZ2.so": "d3ceccfaba3b6949f5778860d011b4f16bffd26db151f5f06b4bef07a68b5d15",
   "libRFLib.so": "3d284a18f99cf48e4f2d508cfb97a6c3b8651cee08e46c8dd6d5a7405ea76f74",
@@ -9,17 +9,17 @@
   "libc++_shared.so": "38815e321b404e8363aba1c0a5a86649eed45ce31007740039dddb780ea1d653"
  },
  "apk_sha256": "55f548a0fca5dbd8d10d6460ed4484c0c781ad3071ade8893bad95b134e9a359",
- "obb_sha256": "8c667aa02852071983f63c96f8756cc41ad788c445f672fb562e4098eb53839e",
- "obb_size": 1435484160,
+ "obb_sha256": "2b33b6d6e94cf50de3765ec73c12d47d8cf63455bfdabeb30ce57eeff7856bdd",
+ "obb_size": 1532952576,
  "obb_urls": [
-  "https://rsb.ducnguyen.org/download/live/1794647945/full"
+  "https://ducnguyen.org"
  ],
  "mod_lib": {
   "version": "1.5.0-R03-1797652291",
   "timestamp": 1797652291,
   "sha256": "3d284a18f99cf48e4f2d508cfb97a6c3b8651cee08e46c8dd6d5a7405ea76f74",
   "apk_sha256": "889b2384fef21fe4caf5cebc54341910e4cc0a1884afbfaba6473ba38782a2db",
-  "url": "https://reflourished.ducnguyen.org/libcdn/liblatestrelease.tar",
+  "url": "https://ducnguyen.org",
   "member": "libRFLib64.so"
  }
 }
