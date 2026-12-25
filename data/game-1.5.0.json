@@ -13,13 +13,5 @@
  "obb_size": 1532952576,
  "obb_urls": [
   "https://ducnguyen.org"
- ],
- "mod_lib": {
-  "version": "1.5.0-R03-1797652291",
-  "timestamp": 1797652291,
-  "sha256": "3d284a18f99cf48e4f2d508cfb97a6c3b8651cee08e46c8dd6d5a7405ea76f74",
-  "apk_sha256": "889b2384fef21fe4caf5cebc54341910e4cc0a1884afbfaba6473ba38782a2db",
-  "url": "https://ducnguyen.org",
-  "member": "libRFLib64.so"
- }
+ ]
 }
