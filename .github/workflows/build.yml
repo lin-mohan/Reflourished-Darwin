@@ -452,11 +452,9 @@ jobs:
       - name: The portable zips
         run: |
           set -euo pipefail
-          runtime/win/package-zip.sh --arch x64 --apk inputs/pvz2.apk --tar inputs/1.5.0.main.tar \
-            --x64-runtime out/win/x64-runtime --out out/win-release
+          mkdir -p out/win-release
+          (cd out/win-x64-portable && zip -r "../win-release/${{ steps.metadata.outputs.prefix }}-Windows-x64.zip" .)
           ls -l out/win-release
-          sha256sum out/win-release/*
-
 
       - name: Keep the x64 zip
         uses: actions/upload-artifact@v7
