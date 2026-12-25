@@ -436,19 +436,18 @@ jobs:
           ls -l out/win-x64/*.exe out/win-x64-portable/*.exe out/win/x64-runtime
           sha256sum out/win/x64-runtime/*.dll
 
-       - name: ANGLE
-         env:
-           GH_TOKEN: ${{ github.token }}
-           REPOSITORY: ${{ github.repository }}
-         run: |
-           set -euo pipefail
-           export PATH="$PATH:/c/Program Files/GitHub CLI"
-           mkdir -p out/angle/x64 out/angle/arm64
-           id="$(gh api "repos/$REPOSITORY/releases" --paginate --jq '.[] | select(.draft and .tag_name == "build-inputs") | .assets[] | select(.name == "angle-windows-x64-a7c66904.zip") | .id' | head -1)"
-           gh api -H "Accept: application/octet-stream" "repos/$REPOSITORY/releases/assets/$id" > out/angle/angle-windows-x64-a7c66904.zip
-           unzip -o out/angle/angle-windows-x64-a7c66904.zip -d out/angle/x64
-           ls -la out/angle/x64
-
+      - name: ANGLE
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          export PATH="$PATH:/c/Program Files/GitHub CLI"
+          mkdir -p out/angle/x64 out/angle/arm64
+          id="$(gh api "repos/$REPOSITORY/releases" --paginate --jq '.[] | select(.draft and .tag_name == "build-inputs") | .assets[] | select(.name == "angle-windows-x64-a7c66904.zip") | .id' | head -1)"
+          gh api -H "Accept: application/octet-stream" "repos/$REPOSITORY/releases/assets/$id" > out/angle/angle-windows-x64-a7c66904.zip
+          unzip -o out/angle/angle-windows-x64-a7c66904.zip -d out/angle/x64
+          ls -la out/angle/x64
 
       - name: The portable zips
         run: |
