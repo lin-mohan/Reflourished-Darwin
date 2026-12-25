@@ -449,13 +449,6 @@ jobs:
           unzip -o out/angle/x64.zip -d out/angle/x64
           ls -la out/angle/x64
 
-      - name: Stage the setup
-        run: runtime/win/installer/build-installer.sh --apk inputs/pvz2.apk --tar inputs/1.5.0.main.tar
-
-      - name: The setup (Inno Setup)
-        shell: cmd
-        run: call runtime\win\installer\build-installer.cmd "%GITHUB_WORKSPACE%\out\win-installer" ${{ steps.metadata.outputs.version }} "%GITHUB_WORKSPACE%\out\win-release"
-
       - name: The portable zips
         run: |
           set -euo pipefail
@@ -464,13 +457,6 @@ jobs:
           ls -l out/win-release
           sha256sum out/win-release/*
 
-      - name: Keep the setup
-        uses: actions/upload-artifact@v7
-        with:
-          path: out/win-release/${{ steps.metadata.outputs.prefix }}-Windows-Setup.exe
-          archive: false
-          retention-days: ${{ github.event.inputs.publish == 'true' && 7 || 14 }}
-          if-no-files-found: error
 
       - name: Keep the x64 zip
         uses: actions/upload-artifact@v7
