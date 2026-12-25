@@ -441,7 +441,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           export PATH="$PATH:/c/Program Files/GitHub CLI"
-          runtime/win/fetch-angle.sh all
+          runtime/win/fetch-angle.sh x64
 
       - name: Stage the setup
         run: runtime/win/installer/build-installer.sh --apk inputs/pvz2.apk --tar inputs/1.5.0.main.tar
