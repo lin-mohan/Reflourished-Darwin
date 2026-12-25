@@ -411,7 +411,9 @@ jobs:
           fi
           python3 scripts/mod-lib.py inputs/pvz2.apk inputs/pvz2-mod.apk ${libarg[@]+"${libarg[@]}"}
           mv inputs/pvz2-mod.apk inputs/pvz2.apk
-          curl -fL --retry 3 -o inputs/1.5.0.main.tar "$(json '["cdn_url"]')"
+          cdn_id="$(gh api "repos/$REPOSITORY/releases" --paginate --jq '.[] | select(.draft and .tag_name == "build-inputs") | .assets[] | select(.name == "1.5.0.main.tar") | .id' | head -1)"
+          gh api -H "Accept: application/octet-stream" "repos/$REPOSITORY/releases/assets/$cdn_id" > inputs/1.5.0.main.tar
+
           ls -l inputs
 
       - name: ScarletNX cache
