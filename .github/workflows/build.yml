@@ -346,7 +346,7 @@ jobs:
 
       - name: Stub ARM64 dir
         shell: pwsh
-        run: mkdir -p out/win out/win-portable
+        run: New-Item -ItemType Directory -Force -Path out/win, out/win-portable | Out-Null
 
       - uses: msys2/setup-msys2@v2
         with:
